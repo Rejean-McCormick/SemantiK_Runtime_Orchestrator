@@ -1,6 +1,13 @@
 <!-- kOA Doc Server · Docs IA · lot 03 · projet : SemantiK_Runtime_Orchestrator · proposition dérivée à valider -->
 # Navigation IA — SemantiK_Runtime_Orchestrator
 
+<!-- kOA-multilingual-resume-20261128:begin -->
+## Reprise production multilingue — lire en premier (28 novembre 2026)
+
+Lire le [guide de reprise daté](REPRISE_PRODUCTION_MULTILINGUE_2026-11-28.md) **avant toute intervention sur les langues ou les articles** : parcours natifs, registres et orchestrateur Spek, preuves privées Agriculture FR/EN, écarts restants. Les états précédents sont historiques; les contrats propriétaires prévalent. Réutiliser avant de développer; vérifier la lacune réelle. Aucune admission, activation ou publication automatique.
+<!-- kOA-multilingual-resume-20261128:end -->
+
+
 **Objet constaté :** Orchestrateur transactionnel de qualification, promotion et activation des RuntimeSets SemantiK.
 
 **Frontière de responsabilité :** Ce composant coordonne les gates et rollback; SemantiK Architect et WordBench détiennent la validité des artefacts linguistiques.
