@@ -29,6 +29,7 @@ class ReleaseOrchestrator:
             cfg.conformance_suite,
             contract_version=cfg.contract_version,
             expected_profile_id=cfg.profile_id,
+            extension_capabilities=cfg.extension_capabilities,
         )
         payload: dict[str, object] = {
             "schema_version": "1.0",
@@ -38,6 +39,7 @@ class ReleaseOrchestrator:
                 "language": cfg.language,
                 "profile_id": cfg.profile_id,
                 "concrete": cfg.concrete,
+                "extension_capabilities": list(cfg.extension_capabilities),
             },
             "runtime_root": str(cfg.runtime_root),
             "state_root": str(cfg.state_root),
@@ -129,6 +131,7 @@ class ReleaseOrchestrator:
                     language=cfg.language, profile_id=cfg.profile_id, concrete=cfg.concrete, bridge=cfg.bridge,
                     lexicon=cfg.lexicon, capability_profile=cfg.capability_profile, conformance_suite=cfg.conformance_suite,
                     contract_version=cfg.contract_version, pgf_selector=cfg.wordbench.pgf_artifact,
+                    extension_capabilities=cfg.extension_capabilities,
                 )
             else:
                 assert cfg.grammar is not None
@@ -139,6 +142,7 @@ class ReleaseOrchestrator:
                     runtime_set_id=cfg.runtime_set_id, language=cfg.language, profile_id=cfg.profile_id, concrete=cfg.concrete,
                     bridge=cfg.bridge, lexicon=cfg.lexicon, capability_profile=cfg.capability_profile,
                     conformance_suite=cfg.conformance_suite, contract_version=cfg.contract_version,
+                    extension_capabilities=cfg.extension_capabilities,
                 )
             record("prepare", "PASS", candidate=str(bundle.root))
 

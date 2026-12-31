@@ -9,6 +9,7 @@ from .errors import OrchestratorError
 from .io import read_json
 
 _SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+_SA_OPERATION_ID = re.compile(r"^[a-z][a-z0-9_.-]+$")
 
 
 def _safe_id(value: object, name: str) -> str:
@@ -17,6 +18,18 @@ def _safe_id(value: object, name: str) -> str:
             "SRO-CFG-001", "config", f"{name} must match {_SAFE_ID.pattern}", {"value": value}
         )
     return value
+
+
+def validate_extension_capabilities(value: object) -> tuple[str, ...]:
+    if not isinstance(value, (list, tuple)) or any(
+        not isinstance(item, str) or not _SA_OPERATION_ID.fullmatch(item) for item in value
+    ):
+        raise OrchestratorError(
+            "SRO-CFG-011", "config", "release.extension_capabilities must be an array of SA↔GF operation IDs."
+        )
+    if len(set(value)) != len(value):
+        raise OrchestratorError("SRO-CFG-011", "config", "release.extension_capabilities must contain unique IDs.")
+    return tuple(value)
 
 
 def _string(value: object, name: str, *, default: str | None = None) -> str:
@@ -106,6 +119,7 @@ class OrchestratorConfig:
     levelupdiag: GateConfig | None
     observatory: GateConfig | None
     grammar: GrammarConfig | None = None
+    extension_capabilities: tuple[str, ...] = ()
 
     @classmethod
     def from_json(cls, path: str | Path) -> "OrchestratorConfig":
@@ -133,6 +147,7 @@ class OrchestratorConfig:
         concrete = _string(release.get("concrete"), "release.concrete")
         sa_version_range = _string(release.get("sa_version_range"), "release.sa_version_range", default=">=1.0,<2.0")
         contract_version = _string(release.get("contract_version"), "release.contract_version", default="1.0")
+        extension_capabilities = validate_extension_capabilities(release.get("extension_capabilities", []))
 
         bridge = _path(base, inputs.get("bridge"), "inputs.bridge")
         lexicon = _path(base, inputs.get("lexicon"), "inputs.lexicon")
@@ -195,6 +210,7 @@ class OrchestratorConfig:
             levelupdiag=levelupdiag,
             observatory=observatory,
             grammar=grammar,
+            extension_capabilities=extension_capabilities,
         )
 
 

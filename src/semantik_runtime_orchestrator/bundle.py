@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import shutil
 
+from .config import validate_extension_capabilities
 from .domain import CandidateBundle, WordbenchRelease
 from .errors import OrchestratorError
 from .io import copy_verified, read_json, sha256_file, write_json_atomic
@@ -25,7 +26,9 @@ def validate_inputs(
     *,
     contract_version: str,
     expected_profile_id: str,
+    extension_capabilities: tuple[str, ...] = (),
 ) -> None:
+    extensions = validate_extension_capabilities(extension_capabilities)
     b = read_json(bridge, stage="prepare")
     l = read_json(lexicon, stage="prepare")
     p = read_json(profile, stage="prepare")
@@ -51,6 +54,11 @@ def validate_inputs(
         )
     if not isinstance(b.get("operations"), dict) or not b["operations"]:
         raise OrchestratorError("SRO-IN-003", "prepare", "GF bridge must declare at least one operation.")
+    missing_extensions = sorted(set(extensions) - b["operations"].keys())
+    if missing_extensions:
+        raise OrchestratorError(
+            "SRO-IN-008", "prepare", "Extension capabilities must be declared in the GF bridge.", missing_extensions
+        )
     profile_id = p.get("profile_id")
     base_profile_id = re.sub(r"-\d+$", "", expected_profile_id)
     if isinstance(profile_id, str) and profile_id not in {expected_profile_id, base_profile_id}:
@@ -78,6 +86,7 @@ def prepare_candidate_from_pgf(
     conformance_suite: Path,
     contract_version: str,
     provenance: dict[str, object] | None = None,
+    extension_capabilities: tuple[str, ...] = (),
 ) -> CandidateBundle:
     validate_inputs(
         bridge,
@@ -86,6 +95,7 @@ def prepare_candidate_from_pgf(
         conformance_suite,
         contract_version=contract_version,
         expected_profile_id=profile_id,
+        extension_capabilities=extension_capabilities,
     )
     source = pgf_path.resolve()
     if not source.is_file():
@@ -139,6 +149,8 @@ def prepare_candidate_from_pgf(
         },
         "lexical_policy": validate_lexical_artifact(read_json(lexicon_path, stage="prepare")),
     }
+    if extension_capabilities:
+        lock["extension_capabilities"] = list(extension_capabilities)
     write_json_atomic(root / "pipeline.lock.json", lock)
     return CandidateBundle(
         root,
@@ -152,6 +164,7 @@ def prepare_candidate_from_pgf(
         profile_path,
         suite_path,
         evidence_path,
+        extension_capabilities=tuple(extension_capabilities),
     )
 
 
@@ -169,6 +182,7 @@ def prepare_candidate(
     conformance_suite: Path,
     contract_version: str,
     pgf_selector: str | None,
+    extension_capabilities: tuple[str, ...] = (),
 ) -> CandidateBundle:
     selected_pgf = select_pgf(release, pgf_selector)
     return prepare_candidate_from_pgf(
@@ -185,4 +199,5 @@ def prepare_candidate(
         conformance_suite=conformance_suite,
         contract_version=contract_version,
         provenance={"mode": "wordbench", "run_id": release.run_id, "run_dir": str(release.run_dir)},
+        extension_capabilities=extension_capabilities,
     )

@@ -36,6 +36,7 @@ class CandidateBundle:
     profile_path: Path
     suite_path: Path
     evidence_path: Path
+    extension_capabilities: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

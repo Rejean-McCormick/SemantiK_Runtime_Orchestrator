@@ -18,6 +18,8 @@ The orchestrator stages the public SA RuntimeSet artifact shapes and invokes SA 
 
 `sa.validate_runtime.command` is mandatory and must exit zero only when the staged RuntimeSet satisfies the canonical SA release contract.
 
+The optional `release.extension_capabilities` array declares additional SA↔GF operation IDs for the configured language and profile. Each ID must be unique and declared by the GF bridge. `plan` displays the array. Candidate conformance reads it from `pipeline.lock.json`, and released runtimes expose it on the matching language/profile entry in `capabilities.json`. Omission means no extra operations.
+
 
 ## Lexical authority contract
 

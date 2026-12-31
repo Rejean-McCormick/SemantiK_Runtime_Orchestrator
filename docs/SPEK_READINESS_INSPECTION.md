@@ -1,8 +1,18 @@
 # Inspection stricte d'un profil pour Spek
 
-Nouvelle commande, sans mutation et sans activation :
+## Profil officiel Defluens pratique
 
-`semantik-runtime-orchestrator inspect-profile --runtime-root <runtime> --language fr --profile agriculture-reference-1`
+Les 20 langues couvrent 15 intentions chacune. La commande `semantik-architect defluens-practical-catalog` fournit leurs locales et identifiants exacts. Le lot du 31 décembre 2026 compte 300/300 réalisations candidates et 20/20 plans `PLANNED`. Dans l’installation inspectée, les 20 profils ont renvoyé `profile_not_activated`. Le rapport local se trouve dans `Grammatical-Framework/build/spek-remediation-20/plans-orchestrateur-final/rapport.json`.
+
+Depuis SemantiK Architect, la commande suivante inspecte en lecture seule le RuntimeSet du bokmål dans le répertoire `runtime` installé.
+
+```sh
+semantik-runtime-orchestrator inspect-profile --runtime-root runtime --language nb --profile defluens-practical-nb-1
+```
+
+## Autres profils Spek
+
+La même commande prend l’identifiant du profil concerné, par exemple la locale `fr` et `agriculture-reference-1`.
 
 Le contrôle vérifie le binding d'activation, l'état RELEASED, les fichiers
 normatifs, les SHA256, la présence d'un `grammar.pgf` et l'attestation locale

@@ -32,7 +32,12 @@ def _parser() -> argparse.ArgumentParser:
     plan = sub.add_parser("plan", help="Resolve inputs and show the release plan without mutations or external commands.")
     plan.add_argument("--config", required=True)
 
-    inspect_profile = sub.add_parser("inspect-profile", help="Read-only test of compiled and qualified RuntimeSet for language/profile")
+    inspect_profile = sub.add_parser(
+        "inspect-profile",
+        help="Read-only RuntimeSet readiness check for Spek and other clients",
+        epilog="For the 20 official practical languages, use the exact locale and profile ID from "
+               "semantik-architect defluens-practical-catalog (for example nb and defluens-practical-nb-1).",
+    )
     inspect_profile.add_argument("--runtime-root", required=True)
     inspect_profile.add_argument("--language", required=True)
     inspect_profile.add_argument("--profile", required=True)

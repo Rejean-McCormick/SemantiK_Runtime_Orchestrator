@@ -17,6 +17,13 @@ def write_release_metadata(bundle: CandidateBundle, *, sa_version_range: str, co
 
     evidence_name = bundle.evidence_path.name
     lexical_policy = validate_lexical_artifact(read_json(bundle.lexicon_path, stage="release"))
+    profile: dict[str, Any] = {
+        "profile_id": bundle.profile_id,
+        "status": "RELEASED",
+        "evidence_ref": evidence_name,
+    }
+    if bundle.extension_capabilities:
+        profile["extension_capabilities"] = list(bundle.extension_capabilities)
     capabilities: dict[str, Any] = {
         "schema_version": "1.0",
         "manifest_id": f"cap-{bundle.runtime_set_id}",
@@ -25,13 +32,7 @@ def write_release_metadata(bundle: CandidateBundle, *, sa_version_range: str, co
             bundle.language: {
                 "status": "RELEASED",
                 "concrete": bundle.concrete,
-                "profiles": [
-                    {
-                        "profile_id": bundle.profile_id,
-                        "status": "RELEASED",
-                        "evidence_ref": evidence_name,
-                    }
-                ],
+                "profiles": [profile],
             }
         },
     }

@@ -30,3 +30,18 @@ def test_config_accepts_prebuilt_pgf_without_wordbench(tmp_path: Path):
 def test_config_requires_exactly_one_grammar_source(tmp_path: Path):
     d=config_data(); d["grammar"]={"pgf":"grammar.pgf"}; p=tmp_path/"c.json"; p.write_text(json.dumps(d))
     with pytest.raises(OrchestratorError): OrchestratorConfig.from_json(p)
+
+
+@pytest.mark.parametrize(
+    "extensions",
+    [None, "clause.passive_event", [False], ["../invalid"], ["clause.passive_event", "clause.passive_event"]],
+)
+def test_config_rejects_invalid_extension_capabilities(tmp_path: Path, extensions):
+    data = config_data()
+    data["release"]["extension_capabilities"] = extensions
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+    with pytest.raises(OrchestratorError) as exc:
+        OrchestratorConfig.from_json(path)
+    assert exc.value.failure.code == "SRO-CFG-011"

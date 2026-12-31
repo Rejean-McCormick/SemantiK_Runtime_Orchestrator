@@ -98,6 +98,14 @@
         "contract_version": {
           "type": "string",
           "minLength": 1
+        },
+        "extension_capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]+$"
+          }
         }
       },
       "additionalProperties": false
