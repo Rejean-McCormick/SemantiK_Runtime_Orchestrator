@@ -2,7 +2,11 @@
 
 ## Profil officiel Defluens pratique
 
-Les 20 langues couvrent 15 intentions chacune. La commande `semantik-architect defluens-practical-catalog` fournit leurs locales et identifiants exacts. Le lot du 31 décembre 2026 compte 300/300 réalisations candidates et 20/20 plans `PLANNED`. Dans l’installation inspectée, les 20 profils ont renvoyé `profile_not_activated`. Le rapport local se trouve dans `Grammatical-Framework/build/spek-remediation-20/plans-orchestrateur-final/rapport.json`.
+Les 51 langues couvrent 15 intentions chacune. La commande `semantik-architect defluens-practical-catalog` fournit leurs locales et identifiants exacts. Pour le chinois simplifié et le pendjabi en écriture shahmukhi, utiliser respectivement `zh-hans` et `pa-arab` dans le profil et la clé d’activation.
+
+Le lot de 51 langues comporte 765 cas. Les onze langues autochtones totalisent 102 cas en attente de revue linguistique. Les 40 profils qualifiés disposent d’un plan.
+
+Le lot de 20 langues du 31 décembre 2026 compte 300/300 réalisations candidates et 20/20 plans `PLANNED`. Dans l’installation inspectée, les 20 profils ont renvoyé `profile_not_activated`. Le rapport local se trouve dans `Grammatical-Framework/build/spek-remediation-20/plans-orchestrateur-final/rapport.json`.
 
 Depuis SemantiK Architect, la commande suivante inspecte en lecture seule le RuntimeSet du bokmål dans le répertoire `runtime` installé.
 

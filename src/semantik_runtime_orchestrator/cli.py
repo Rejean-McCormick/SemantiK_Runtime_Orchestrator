@@ -35,8 +35,8 @@ def _parser() -> argparse.ArgumentParser:
     inspect_profile = sub.add_parser(
         "inspect-profile",
         help="Read-only RuntimeSet readiness check for Spek and other clients",
-        epilog="For the 20 official practical languages, use the exact locale and profile ID from "
-               "semantik-architect defluens-practical-catalog (for example nb and defluens-practical-nb-1).",
+        epilog="Use the exact locale and profile ID from semantik-architect defluens-practical-catalog "
+               "(for example zh-hans and defluens-practical-zh-hans-1).",
     )
     inspect_profile.add_argument("--runtime-root", required=True)
     inspect_profile.add_argument("--language", required=True)

@@ -1,6 +1,30 @@
 import hashlib
 import json
+import pytest
 from semantik_runtime_orchestrator.readiness import inspect_profile
+
+
+@pytest.mark.parametrize('language', ['zh-hans', 'pa-arab', 'sco', 'nb'])
+def test_practical_language_uses_exact_binding(tmp_path, language):
+    profile = f'defluens-practical-{language}-1'
+    activation = tmp_path / 'activation.json'
+    activation.write_text(json.dumps({'schema_version': '1.0', 'bindings': {
+        f'{language.split("-")[0]}|{profile}': 'other-runtime'}}))
+    if '-' in language:
+        result = inspect_profile(tmp_path, language=language, profile_id=profile)
+        assert result['reasons'] == ['profile_not_activated']
+    activation.write_text(json.dumps({'schema_version': '1.0', 'bindings': {
+        f'{language}|{profile}': profile}}))
+    result = inspect_profile(tmp_path, language=language, profile_id=profile)
+    assert result['reasons'] == ['runtime_set_missing']
+    assert result['runtime_set_id'] == profile
+    assert result['can_attempt_realization'] is False
+
+
+@pytest.mark.parametrize('language', ['zh-Hans', 'pa/arab', 'zh-foo', 'pa-arab-xx', '../pa'])
+def test_invalid_language_is_rejected_before_activation_lookup(tmp_path, language):
+    result = inspect_profile(tmp_path, language=language, profile_id='defluens-practical-pa-arab-1')
+    assert result['reasons'] == ['invalid_language_or_profile']
 
 
 def test_no_runtime_never_produces_false_ready(tmp_path):

@@ -32,7 +32,7 @@ python -m pytest -q
 
 ## Defluens practical RuntimeSet readiness
 
-The official practical scope has 20 languages. Use `semantik-architect defluens-practical-catalog` for the exact locale/profile pairs and `semantik-runtime-orchestrator inspect-profile` for current installation readiness. All 20 candidates passed the private replay and release planning. The recorded local installation has zero practical activations. [Readiness and inspection commands](docs/SPEK_READINESS_INSPECTION.md)
+The official practical scope has 51 languages. Use `semantik-architect defluens-practical-catalog` for the exact locale/profile pairs and `semantik-runtime-orchestrator inspect-profile` for current installation readiness. The 51 candidates passed the private replay. The 40 qualified candidates have release plans. Eleven languages still require linguistic review. The recorded local installation has zero practical activations. [Readiness and inspection commands](docs/SPEK_READINESS_INSPECTION.md)
 
 ## Historical Defluens pilot handoff
 

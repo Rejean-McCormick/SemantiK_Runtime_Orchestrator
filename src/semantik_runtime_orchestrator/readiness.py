@@ -12,6 +12,7 @@ import re
 
 SAFE_NAME=re.compile(r'^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$')
 HASH=re.compile(r'^[0-9a-f]{64}$')
+LANGUAGE=re.compile(r'[a-z]{2,3}(?:-[a-z]{4})?')
 
 
 def _read(root: Path, rel: str):
@@ -34,7 +35,7 @@ def inspect_profile(runtime_root: Path, *, language: str, profile_id: str) -> di
           'profile_id':profile_id,'status':'BLOCKED','runtime_set_id':None,
           'grammar_pgf_verified':False,'conformance_evidence_verified':False,
           'can_realize':False,'can_attempt_realization':False,'publication_authorized':False}
-    if not re.fullmatch(r'[a-z]{2,3}',language or '') or not re.fullmatch(r'[a-z][a-z0-9-]*-[0-9]+',profile_id or ''):
+    if not LANGUAGE.fullmatch(language or '') or not re.fullmatch(r'[a-z][a-z0-9-]*-[0-9]+',profile_id or ''):
         return {**base,'reasons':['invalid_language_or_profile']}
     if root.is_symlink() or not root.is_dir():
         return {**base,'reasons':['runtime_directory_missing']}
